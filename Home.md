@@ -81,4 +81,3 @@ KeepTower is free software licensed under **GPL-3.0-or-later**.
 ---
 
 **Ready to get started?** Head to **[[Installation]]** →
-
