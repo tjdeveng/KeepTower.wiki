@@ -13,20 +13,24 @@ KeepTower is a password manager for Linux that stores your passwords in an encry
 KeepTower fills a specific niche:
 - **Linux-native:** Built with GTK4/libadwaita for deep Linux integration
 - **Error correction:** Reed-Solomon FEC protects against bit rot
+- **Hardware 2FA:** YubiKey challenge-response authentication
+- **Multi-format import/export:** CSV, KeePass XML, 1Password 1PIF
 - **Local-first:** No cloud dependency, your data stays on your machine
-- **Modern:** Uses latest GTK4 and follows GNOME HIG
+- **Modern:** Uses latest GTK4 and C++23
 - **Open source:** GPL-3.0 licensed, auditable code
 
 ### Is KeepTower ready for production use?
 
-**Current Status:** v0.1.1-beta
+**Current Status:** v0.2.5-beta
 
 - ✅ **Encryption:** Production-ready (AES-256-GCM, PBKDF2)
-- ✅ **Core features:** Stable and tested
-- ⚠️ **UI/Features:** Still in beta, some features incomplete
+- ✅ **Core features:** Stable and tested (12/12 tests passing)
+- ✅ **YubiKey 2FA:** Hardware security implemented
+- ✅ **Import/Export:** Multi-format support (CSV, KeePass, 1Password)
+- ⚠️ **UI/Features:** Beta stage, polish ongoing
 - ⏳ **Security audit:** Not yet professionally audited
 
-**Recommendation:** Safe for testing and non-critical use. For mission-critical passwords, wait for v1.0 or use alongside an established manager.
+**Recommendation:** Suitable for personal use and testing. All critical security features are implemented. For maximum confidence, wait for v1.0 with professional security audit.
 
 ### Is it free?
 
@@ -41,7 +45,9 @@ Yes! KeepTower is **free and open source** software licensed under GPL-3.0-or-la
 KeepTower uses industry-standard encryption:
 - **AES-256-GCM:** Same encryption used by governments and militaries
 - **PBKDF2:** 100,000 iterations for key derivation
-- **Memory protection:** Sensitive data locked in RAM
+- **YubiKey 2FA:** Optional hardware-based second factor
+- **Memory protection:** Sensitive data locked in RAM with secure clearing
+- **Thread safety:** Mutex protection for vault operations
 - **Open source:** Code available for security review
 
 See **[[Security]]** for detailed information.
@@ -53,7 +59,8 @@ See **[[Security]]** for detailed information.
 **Recommendations:**
 - Write down your master password and store in a safe
 - Use a strong but memorable passphrase
-- Consider using a password manager for your master password (yes, recursion!)
+- Consider using YubiKey 2FA for additional protection
+- Keep backup YubiKeys if using hardware 2FA
 
 ### Can someone crack my vault with a supercomputer?
 
@@ -62,8 +69,9 @@ See **[[Security]]** for detailed information.
 **Long answer:**
 - AES-256 is computationally infeasible to crack by brute force
 - PBKDF2 with 100,000 iterations makes password guessing expensive
+- YubiKey 2FA adds hardware-based protection
 - **Weak password = weak security** regardless of encryption
-- Strong 16+ character password = effectively uncrackable with current technology
+- Strong 16+ character password + YubiKey = effectively uncrackable with current technology
 
 ### Is my vault safe from bit rot?
 
@@ -86,6 +94,8 @@ Reed-Solomon error correction can automatically repair corruption:
 - Uses well-established cryptography (OpenSSL)
 - Open source code available for community review
 - Based on industry best practices (OWASP, NIST)
+- Multiple security code reviews completed
+- All tests passing with clean valgrind runs
 
 ---
 
@@ -109,33 +119,51 @@ Reed-Solomon error correction can automatically repair corruption:
 
 ### Can I import passwords from another password manager?
 
-**Not yet.** Import functionality is planned for v0.2.x.
+**Yes!** (as of v0.2.5-beta)
 
-**Planned formats:**
-- KeePass XML
-- 1Password CSV
-- Generic CSV
-- Chrome/Firefox export
+**Supported import formats:**
+- **CSV** - Universal format supported by most password managers
+- **KeePass 2.x XML** - Import from KeePass/KeePassXC
+- **1Password 1PIF** - Import from 1Password
 
-**Workaround:** Manually add accounts for now, or wait for import feature.
+**How to import:**
+1. Export from your current password manager
+2. Click File → Import Accounts in KeepTower
+3. Select the exported file
+4. Format is auto-detected from file extension
+5. Review imported accounts
+6. Save vault
+7. **Securely delete the exported file!**
+
+See **[[User Guide]]** for detailed instructions.
 
 ### Can I export my passwords?
 
-**Not yet.** Export functionality is planned for v0.2.x.
+**Yes!** (as of v0.2.5-beta)
 
-**Workaround:**
-- Vault file is your data - you always have it
-- No vendor lock-in
-- File format documentation available for custom tools
+**Supported export formats:**
+- **CSV** - Universal format (tested and verified)
+- **KeePass 2.x XML** - For use with KeePass/KeePassXC (round-trip tested)
+- **1Password 1PIF** - For use with 1Password (round-trip tested)
+
+**Security measures:**
+- Password re-authentication required
+- YubiKey touch required if 2FA enabled
+- Files created with 0600 permissions (owner only)
+- Security warning dialog
+
+**⚠️ Warning:** Exported files contain **unencrypted plaintext** passwords. Delete after use!
+
+See **[[User Guide]]** for detailed instructions.
 
 ### Does KeepTower work with browser extensions?
 
-**Not yet.** Browser extension is planned for v0.2.x.
+**Not yet.** Browser extension is planned for v0.3.x.
 
 **Current workaround:**
 - Copy password with Ctrl+C
 - Paste into browser (Ctrl+V)
-- Auto-clear prevents long-term clipboard exposure
+- Auto-clear (30 seconds) prevents long-term clipboard exposure
 
 ### Can I use KeepTower on my phone?
 
@@ -148,22 +176,126 @@ Reed-Solomon error correction can automatically repair corruption:
 
 ---
 
+## YubiKey Questions
+
+### What is YubiKey 2FA and why use it?
+
+YubiKey 2FA adds hardware-based security to your vault:
+- **Two-factor encryption:** Password + YubiKey both required
+- **Protection against password compromise:** Vault stays secure even if password is stolen
+- **Hardware-based:** Cannot be copied or phished
+- **Offline:** No internet required, works anywhere
+
+### What YubiKey models are supported?
+
+Any YubiKey with **HMAC-SHA1 challenge-response** support:
+- YubiKey 5 Series (all variants)
+- YubiKey 4 Series
+- Security Key Series
+- NEO
+
+**Configuration slot:** Uses slot 2 (programmable)
+
+### Can I use multiple YubiKeys?
+
+**Yes!** (as of v0.2.4-beta)
+
+Configure backup YubiKeys for redundancy:
+1. Open Preferences
+2. YubiKey Settings
+3. Add additional keys
+4. Each key is authorized independently
+
+**Recommendation:** Keep a backup YubiKey in a safe place!
+
+### What if I lose my YubiKey?
+
+**With backup keys configured:**
+- Use any authorized backup YubiKey
+- No data loss
+
+**Without backup keys:**
+- **Vault is inaccessible**
+- No recovery mechanism (by design for security)
+- This is why backup keys are strongly recommended!
+
+---
+
+## Import/Export Questions
+
+### What formats can I import/export?
+
+| Format | Import | Export | Tested |
+|--------|--------|--------|--------|
+| CSV | ✅ | ✅ | ✅ Verified |
+| KeePass 2.x XML | ✅ | ✅ | ✅ Round-trip |
+| 1Password 1PIF | ✅ | ✅ | ✅ Round-trip |
+
+**Round-trip tested:** Export → Import → Data verified intact
+
+### Will export create duplicates if I import back?
+
+**Yes.** Duplicate detection is not currently implemented.
+
+**Workaround:**
+- Don't import into the same vault you exported from
+- Use export for migration or backup purposes
+- Manually review and delete duplicates if needed
+
+**Future:** Duplicate detection planned for v0.3.x
+
+### Can I export to an encrypted format?
+
+**Not yet.** All exports are plaintext.
+
+**Security recommendations:**
+- Delete exported file immediately after use
+- Store on encrypted storage if keeping
+- Never share exported files
+- Use secure file transfer if needed
+
+**Future:** Encrypted export option planned for v0.3.x
+
+### How do I migrate from another password manager?
+
+**Example: From KeePass to KeepTower**
+
+1. Open your vault in KeePass
+2. File → Export → KeePass XML
+3. Open KeepTower, create new vault
+4. File → Import Accounts
+5. Select the XML file
+6. Review imported accounts
+7. Save vault
+8. **Securely delete the XML file**
+9. Configure YubiKey 2FA in KeepTower
+10. Enable Reed-Solomon FEC
+
+**Example: From 1Password to KeepTower**
+
+1. Export from 1Password as 1PIF format
+2. Follow same steps as above
+3. Delete exported 1PIF file
+
+---
+
 ## Technical Questions
 
 ### What file format does KeepTower use?
 
 **Custom encrypted format:**
-- Not compatible with KeePass or other managers
 - Binary format (not text/XML)
 - Structure: Salt + IV + Flags + Encrypted(Protobuf) + Auth Tag
 - Optionally Reed-Solomon encoded
+- Optional YubiKey response integration
 
 **Why custom format?**
 - Allows Reed-Solomon error correction
 - Authenticated encryption (GCM)
+- YubiKey 2FA integration
 - Smaller file size (binary vs XML)
 
-**Future:** Import/export to standard formats planned.
+**Import/export** to standard formats supported via CSV, KeePass XML, 1Password 1PIF.
 
 ### Can I access my vault from the command line?
 
@@ -183,7 +315,7 @@ Reed-Solomon error correction can automatically repair corruption:
 - 10 MB disk space
 
 **Recommended:**
-- Modern Linux distribution (2023+)
+- Modern Linux distribution (Ubuntu 24.04+, Fedora 39+)
 - GTK4 4.14+
 - 256 MB RAM
 - SSD storage
@@ -240,12 +372,17 @@ Reed-Solomon adds redundant data for error correction:
    - Caps Lock off?
    - Try typing slowly
 
-2. **Corrupted vault file**
+2. **YubiKey not inserted**
+   - Insert YubiKey if 2FA enabled
+   - Touch key when LED flashes
+   - Try backup YubiKey if primary lost
+
+3. **Corrupted vault file**
    - Try opening a backup
    - Check file size (corrupted = unusual size)
    - If FEC enabled, try again (may auto-repair)
 
-3. **Wrong file**
+4. **Wrong file**
    - Ensure it's actually a `.vault` file
    - Check creation date
 
@@ -258,6 +395,20 @@ Try these steps:
 3. Check available disk space: `df -h`
 4. Try opening a backup
 5. Report issue on GitHub with error details
+
+### Import/export errors
+
+**Import fails:**
+- Check file size (<100MB limit)
+- Verify file format (correct extension)
+- Check for file corruption
+- Review error messages for specific issues
+
+**Export fails:**
+- Check disk space
+- Verify write permissions
+- Try different location
+- Check vault is properly unlocked
 
 ### Application crashes on startup
 
@@ -286,7 +437,7 @@ Try these steps:
 
 ### Can KeepTower support TOTP/2FA codes?
 
-**Planned for v0.2.x!**
+**Planned for v0.3.x!**
 
 This is a high-priority feature. Will support:
 - TOTP (Time-based One-Time Passwords)
@@ -334,7 +485,7 @@ Optional sync support:
 Many ways to contribute:
 
 - **Code:** Check issues labeled "good first issue"
-- **Testing:** Report bugs, test new features
+- **Testing:** Report bugs, test new features, test with real KeePass/1Password
 - **Documentation:** Improve wiki, write guides
 - **Translations:** i18n support coming soon
 - **Design:** UI/UX improvements, icons, themes
@@ -347,7 +498,7 @@ See **[[Contributing]]** for details.
 [GitHub Issues](https://github.com/tjdeveng/KeepTower/issues)
 
 **Include:**
-- KeepTower version
+- KeepTower version (v0.2.5-beta, etc.)
 - Linux distribution and version
 - Steps to reproduce
 - Expected vs actual behavior
@@ -370,7 +521,6 @@ Check roadmap first to see if it's already planned.
 - **Wiki:** Browse other pages for detailed info
 - **GitHub Issues:** Search existing issues
 - **GitHub Discussions:** Ask questions, discuss ideas
-- **Email:** Check repository for contact information
 
 ---
 

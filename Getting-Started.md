@@ -34,7 +34,23 @@ The password strength indicator will help you create a strong password:
 - 🟢 **Strong** - Good password
 - 🔵 **Very Strong** - Excellent password
 
-### Step 3: Confirm Password
+### Step 3: (Optional) Configure YubiKey 2FA
+
+If you have a YubiKey, you can enable hardware two-factor authentication:
+
+1. Check "Enable YubiKey 2FA" option
+2. Insert your YubiKey
+3. Touch the key when prompted
+4. Your YubiKey is now authorized
+
+**Benefits:**
+- Two-factor vault encryption
+- Protection even if master password is compromised
+- Hardware-based security
+
+**Note:** Keep a backup YubiKey configured in case you lose your primary key!
+
+### Step 4: Confirm Password
 
 Re-enter your master password to confirm. Both entries must match exactly.
 
@@ -59,6 +75,7 @@ Click **Create** and your vault will be created and opened.
 │  □ Example  │    Username: user@mail    │
 │  □ Work     │    Password: ••••••••     │
 │  □ Email    │    URL: https://...       │
+│             │    Notes: ...             │
 │             │    [Show] [Copy]          │
 │             │                           │
 └─────────────┴───────────────────────────┘
@@ -86,12 +103,13 @@ Click the **+** button in the toolbar or press `Ctrl+A`.
 **Optional Fields:**
 - **Username:** Your username or email for this account
 - **URL:** Website URL (e.g., https://example.com)
+- **Notes:** Additional information about the account
 
 ### Step 3: Choose a Strong Password
 
 You can:
 - **Enter an existing password** - If you're saving a password you already have
-- **Use the password generator** - Click "Generate" for a secure random password
+- **Use the password generator** - Click "Generate" for a secure random password (16+ characters recommended)
 
 ### Step 4: Save
 
@@ -114,7 +132,14 @@ Click **Add** to save the account to your vault.
 3. The password is copied to your clipboard
 4. Paste it where needed (`Ctrl+V`)
 
-**Security Note:** The password is automatically cleared from your clipboard after 45 seconds.
+**Security Note:** The password is automatically cleared from your clipboard after 30 seconds.
+
+### Opening Account URLs
+
+If you've saved a URL for an account:
+1. Select the account
+2. Click the **🔗 Open** button
+3. The URL opens in your default browser
 
 ---
 
@@ -146,6 +171,35 @@ The list updates in real-time as you type.
 
 ---
 
+## Importing Existing Passwords
+
+Already have passwords in another password manager? You can import them!
+
+### Step 1: Export from Your Current Manager
+
+Most password managers support exporting to CSV format. Check your current manager's documentation.
+
+### Step 2: Import into KeepTower
+
+1. Click **File** → **Import Accounts**
+2. Select your exported file (CSV, KeePass XML, or 1Password 1PIF)
+3. KeepTower will automatically detect the format
+4. Review the imported accounts
+5. Save your vault
+
+**Supported Formats:**
+- CSV (comma-separated values)
+- KeePass 2.x XML
+- 1Password 1PIF
+
+### Step 3: Clean Up
+
+1. Review imported accounts for duplicates
+2. Update any weak passwords using the generator
+3. **Securely delete the exported file** (contains plaintext passwords!)
+
+---
+
 ## Saving Your Vault
 
 KeepTower automatically marks the vault as modified when you make changes. You can:
@@ -167,7 +221,8 @@ KeepTower automatically marks the vault as modified when you make changes. You c
 1. Click **File** → **Open Vault** or press `Ctrl+O`
 2. Select your `.vault` file
 3. Enter your master password
-4. Click **Open**
+4. Touch your YubiKey if 2FA is enabled
+5. Click **Open**
 
 ---
 
@@ -179,24 +234,29 @@ Access preferences via **Edit** → **Preferences** or press `Ctrl+,`.
 
 **What is it?** FEC adds redundancy to protect your vault from data corruption (bit rot, bad sectors, etc.).
 
-**Settings:**
-- **Enable Reed-Solomon:** Check to enable error correction
-- **Redundancy Percentage:** 5-50% (higher = more protection, larger file)
-  - **10%** - Good balance (recommended)
-  - **25%** - High protection
-  - **50%** - Maximum protection
+**Recommended Settings:**
+- ✅ **Enable Reed-Solomon:** Check to enable error correction
+- **Redundancy Percentage:** 10-25% (good balance of protection vs. file size)
+  - **10%** - Good balance (recommended for most users)
+  - **25%** - High protection (recommended for critical data)
 
 **Apply to current vault:** Check this to change settings for the currently open vault. Uncheck to only change defaults for new vaults.
 
+### YubiKey Settings
+
+- **Add Backup Keys:** Configure additional YubiKeys for redundancy
+- **View Authorized Keys:** See serial numbers of authorized keys
+- **Remove Keys:** Deauthorize lost or replaced keys
+
 ### Backups
 
-- **Enable Automatic Backups:** Creates backups before saving
-- **Number of Backups:** How many backup copies to keep (1-10)
+- ✅ **Enable Automatic Backups:** Creates backups before saving (highly recommended)
+- **Number of Backups:** 3-5 backups (good balance)
 - Backups are stored next to your vault file with timestamps
 
 ### Theme
 
-- **System Default:** Follow desktop theme
+- **System Default:** Follow desktop theme (recommended)
 - **Light:** Always use light theme
 - **Dark:** Always use dark theme
 
@@ -205,12 +265,15 @@ Access preferences via **Edit** → **Preferences** or press `Ctrl+,`.
 ## Security Best Practices
 
 1. ✅ **Use a strong master password** - This protects everything
-2. ✅ **Enable backups** - Protects against accidental deletion or corruption
-3. ✅ **Enable Reed-Solomon FEC** - Protects against bit rot
-4. ✅ **Store vault on reliable storage** - Use SSD or regularly backed-up drive
-5. ✅ **Don't share your master password** - Ever
-6. ✅ **Close vault when not in use** - Keeps it encrypted
-7. ✅ **Keep KeepTower updated** - Security patches and improvements
+2. ✅ **Consider YubiKey 2FA** - Hardware security for maximum protection
+3. ✅ **Enable automatic backups** - Protects against accidental deletion or corruption
+4. ✅ **Enable Reed-Solomon FEC** - Protects against bit rot (10-25% redundancy)
+5. ✅ **Store vault on reliable storage** - Use SSD or regularly backed-up drive
+6. ✅ **Don't share your master password** - Ever
+7. ✅ **Close vault when not in use** - Keeps it encrypted
+8. ✅ **Keep KeepTower updated** - Security patches and improvements
+9. ✅ **Use strong, unique passwords** - Generated passwords for each account
+10. ✅ **Securely delete exports** - If you export data, delete the file after use
 
 ---
 

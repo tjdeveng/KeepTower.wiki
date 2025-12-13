@@ -9,6 +9,8 @@ KeepTower is a native GTK4 password manager designed for Linux users who value s
 ## Key Features
 
 ✨ **Military-Grade Encryption** - AES-256-GCM with PBKDF2 key derivation
+🔐 **YubiKey Hardware 2FA** - Optional hardware-based second factor authentication
+📤 **Import/Export** - CSV, KeePass XML, and 1Password 1PIF formats
 🛡️ **Error Correction** - Reed-Solomon FEC (5-50% redundancy) protects against data corruption
 💾 **Automatic Backups** - Configurable rolling backups keep your data safe
 🎨 **Modern UI** - Clean GTK4/libadwaita interface with dark mode support
@@ -22,6 +24,8 @@ KeepTower is a native GTK4 password manager designed for Linux users who value s
 |---------|-----------|--------|
 | **Local-first** | ✅ Always | ⚠️ Often cloud-dependent |
 | **Forward Error Correction** | ✅ Built-in | ❌ Not available |
+| **Hardware 2FA** | ✅ YubiKey support | ⚠️ Limited or none |
+| **Multi-format Import/Export** | ✅ CSV, KeePass, 1Password | ⚠️ Varies |
 | **Native Performance** | ✅ C++/GTK4 | ⚠️ Electron/web-based |
 | **Open Source** | ✅ GPL-3.0 | ⚠️ Varies |
 | **Linux Integration** | ✅ Deep (libadwaita) | ⚠️ Generic |
@@ -53,10 +57,17 @@ See **[[Installation]]** for detailed instructions for your distribution.
 
 ## Status
 
-🚧 **Current Version:** v0.1.1-beta
-📅 **Released:** December 2025
-✅ **Tests:** All passing
-🎯 **Stability:** Beta (ready for testing, not production-critical data yet)
+🚀 **Current Version:** v0.2.5-beta
+📅 **Released:** December 13, 2025
+✅ **Tests:** 12/12 passing
+🎯 **Stability:** Beta (ready for testing, suitable for personal use)
+
+### Recent Updates (v0.2.5-beta)
+
+- ✅ Multi-format import/export (CSV, KeePass XML, 1Password 1PIF)
+- ✅ Critical security fixes and thread safety improvements
+- ✅ C++23 code quality enhancements
+- ✅ Round-trip tested import/export functionality
 
 ## Community
 
