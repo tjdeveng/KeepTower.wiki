@@ -170,13 +170,14 @@ See **[[User Guide]]** for detailed instructions.
 
 ### Can I use KeepTower on my phone?
 
-**Not yet.** Mobile apps are planned for v0.4.x+.
+**No.** Mobile apps are not currently planned.
 
-**Planned platforms:**
-- Linux phones (Phosh/Plasma Mobile) - First priority
-- Android - Under consideration
-- iOS - Maybe in the future
+KeepTower is focused on providing a secure, feature-rich password manager for Linux desktop environments. Mobile support would require significant development resources and is not part of the current roadmap.
 
+**Current workaround:**
+- Use a mobile password manager for on-the-go access
+- Sync vault file via cloud storage and access on Linux desktop
+- Many users maintain separate mobile password managers
 ---
 
 ## YubiKey Questions
