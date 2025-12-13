@@ -28,9 +28,8 @@ KeepTower fills a specific niche:
 - ✅ **YubiKey 2FA:** Hardware security implemented
 - ✅ **Import/Export:** Multi-format support (CSV, KeePass, 1Password)
 - ⚠️ **UI/Features:** Beta stage, polish ongoing
-- ⏳ **Security audit:** Not yet professionally audited
 
-**Recommendation:** Suitable for personal use and testing. All critical security features are implemented. For maximum confidence, wait for v1.0 with professional security audit.
+**Recommendation:** Suitable for personal use and testing. All critical security features are implemented and the code is open source for community review.
 
 ### Is it free?
 
@@ -86,15 +85,19 @@ Reed-Solomon error correction can automatically repair corruption:
 
 **Recommendation:** Enable FEC with 10-25% redundancy + keep backups.
 
-### Has KeepTower been security audited?
+### Has KeepTower been security reviewed?
 
-**Not yet.** A third-party security audit is planned for v1.0.
-
-**Current assurance:**
+**Yes**, through multiple internal reviews:
 - Uses well-established cryptography (OpenSSL)
 - Open source code available for community review
 - Based on industry best practices (OWASP, NIST)
-- Multiple security code reviews completed
+- Multiple security-focused code reviews completed
+- All tests passing with clean valgrind runs
+- See CODE_REVIEW.md for detailed security analysis
+
+**External professional audit:** Not planned at this time due to resource constraints. The code is open source and available for independent security review by qualified professionals.
+
+---
 - All tests passing with clean valgrind runs
 
 ---
