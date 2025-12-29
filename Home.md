@@ -9,12 +9,13 @@ KeepTower is a native GTK4 password manager designed for Linux users who value s
 ## Key Features
 
 ✨ **Military-Grade Encryption** - AES-256-GCM with PBKDF2 key derivation
+🏛️ **FIPS 140-3 Ready** - Uses FIPS-approved algorithms, OpenSSL FIPS provider support
 👥 **Multi-User Support** - V2 vaults with role-based access (Admin/Standard)
 🔐 **YubiKey Hardware 2FA** - Optional hardware-based second factor authentication
 📤 **Import/Export** - CSV, KeePass XML, and 1Password 1PIF formats
 🛡️ **Error Correction** - Reed-Solomon FEC (5-50% redundancy) protects against data corruption
 💾 **Automatic Backups** - Configurable rolling backups keep your data safe
-🎨 **Modern UI** - Clean GTK4/libadwaita interface with dark mode support
+�� **Modern UI** - Clean GTK4/libadwaita interface with dark mode support
 🔒 **Memory Protection** - Sensitive data locked in RAM, never swapped to disk
 🔐 **Strong Password Validation** - Prevents weak passwords and common patterns
 🔍 **Password History** - Prevents password reuse with configurable depth
@@ -25,6 +26,7 @@ KeepTower is a native GTK4 password manager designed for Linux users who value s
 | Feature | KeepTower | Others |
 |---------|-----------|--------|
 | **Local-first** | ✅ Always | ⚠️ Often cloud-dependent |
+| **FIPS 140-3 Ready** | ✅ FIPS-approved algorithms | ❌ Not typically |
 | **Multi-User Vaults** | ✅ Role-based access | ❌ Single-user only |
 | **Forward Error Correction** | ✅ Built-in | ❌ Not available |
 | **Hardware 2FA** | ✅ YubiKey support | ⚠️ Limited or none |

@@ -5,6 +5,7 @@ This document explains how KeepTower protects your passwords and the security me
 ## Table of Contents
 
 - [Security Overview](#security-overview)
+- [FIPS 140-3 Compliance](#fips-140-3-compliance)
 - [Encryption](#encryption)
 - [Key Derivation](#key-derivation)
 - [Memory Protection](#memory-protection)
@@ -28,6 +29,139 @@ KeepTower employs multiple layers of security to protect your passwords:
 
 **Security Status:** ✅ Production-ready encryption
 **Security Status:** ✅ Multiple internal security reviews completed
+
+
+---
+
+## FIPS 140-3 Compliance
+
+### Overview
+
+KeepTower is designed to use **FIPS 140-3 approved cryptographic algorithms** and can operate in FIPS mode when built with OpenSSL's FIPS provider.
+
+**Current Status:**
+- ✅ **FIPS-Approved Algorithms:** All cryptographic operations use FIPS 140-3 approved algorithms
+- ✅ **OpenSSL FIPS Provider:** Compatible with OpenSSL 3.x FIPS module
+- ⏳ **Independent Validation:** Not yet independently validated or certified
+
+**Important Disclaimer:**
+> KeepTower uses FIPS 140-3 approved cryptographic algorithms through OpenSSL 3.x, but **KeepTower itself has not undergone independent FIPS 140-3 validation or certification**. Organizations requiring validated cryptographic modules should ensure their OpenSSL installation is FIPS 140-3 validated and properly configured.
+
+### FIPS-Approved Algorithms Used
+
+KeepTower exclusively uses cryptographic primitives approved for FIPS 140-3:
+
+**Symmetric Encryption:**
+- **AES-256-GCM** (FIPS 197, SP 800-38D)
+  - 256-bit key length
+  - Galois/Counter Mode for authenticated encryption
+  - Provides both confidentiality and integrity
+
+**Key Derivation:**
+- **PBKDF2-HMAC-SHA256** (FIPS 198-1, SP 800-132)
+  - For V1 vaults: 100,000 iterations minimum
+  - For V2 vaults: Configurable iterations (default 600,000)
+  - 256-bit output for AES-256 keys
+
+**Password History:**
+- **PBKDF2-HMAC-SHA512** (FIPS 198-1, SP 800-132)
+  - 600,000 iterations (OWASP 2023 recommendation)
+  - Separate from vault encryption for defense in depth
+
+**Random Number Generation:**
+- **OpenSSL DRBG** (SP 800-90A)
+  - Used for all salt, IV, and key generation
+  - Cryptographically secure random number generation
+
+**Message Authentication:**
+- **HMAC-SHA256** (FIPS 198-1) - for key wrapping (V2 vaults)
+- **GCM Authentication Tag** - for data integrity
+
+### Building with FIPS Mode
+
+To build KeepTower with FIPS mode support:
+
+1. **Install OpenSSL 3.x with FIPS module:**
+   ```bash
+   # Build OpenSSL with FIPS (included in KeepTower build)
+   bash scripts/build-openssl-3.5.sh /tmp/openssl-build /tmp/openssl-install
+   ```
+
+2. **Build KeepTower:**
+   ```bash
+   meson setup build
+   meson compile -C build
+   ```
+
+3. **Enable FIPS mode at runtime:**
+   - Set `OPENSSL_CONF` environment variable to FIPS configuration
+   - KeepTower will automatically use FIPS-approved operations
+
+### FIPS Mode Verification
+
+KeepTower includes built-in FIPS mode detection:
+
+```cpp
+// Check if FIPS mode is active
+if (VaultManager::is_fips_mode_enabled()) {
+    // FIPS mode active - only approved algorithms available
+}
+```
+
+**Test FIPS Mode:**
+```bash
+# Run FIPS mode tests
+cd build
+OPENSSL_CONF=/path/to/openssl.cnf ./tests/fips_mode_test
+```
+
+### Compliance Notes
+
+**What FIPS 140-3 Means:**
+- Use of cryptographically approved algorithms
+- Proper key management and secure random generation
+- Validated cryptographic module (OpenSSL FIPS)
+
+**What KeepTower Provides:**
+- ✅ Exclusive use of FIPS-approved algorithms
+- ✅ Proper implementation of approved modes
+- ✅ Integration with OpenSSL FIPS provider
+- ✅ Memory protection for key material
+- ✅ Secure key derivation and storage
+
+**What KeepTower Does NOT Provide:**
+- ❌ Independent FIPS 140-3 validation certificate
+- ❌ CMVP (Cryptographic Module Validation Program) listing
+- ❌ Formal security policy documentation (FIPS required)
+- ❌ Physical security controls (FIPS Level 2+)
+
+### For Organizations
+
+**If you require FIPS 140-3 compliance:**
+
+1. **Cryptographic Foundation:** KeepTower uses only FIPS-approved algorithms, providing a solid cryptographic foundation
+2. **OpenSSL Validation:** Ensure your OpenSSL installation has a valid FIPS 140-3 certificate
+3. **Configuration:** Enable FIPS mode in OpenSSL and verify KeepTower detects it
+4. **Testing:** Run KeepTower's FIPS test suite to verify operation
+5. **Documentation:** Note that KeepTower is "FIPS 140-3 Ready" not "FIPS 140-3 Validated"
+
+**Risk Assessment:**
+- **Low Risk:** Personal use, password management
+- **Medium Risk:** Small business, team password sharing
+- **High Risk:** Government, healthcare, financial - may require formal FIPS validation
+
+**Future Plans:**
+- ⏳ Seeking CMVP validation (requires significant investment)
+- ⏳ Formal security policy documentation
+- ⏳ Third-party security audit
+
+### References
+
+- **FIPS 140-3:** [Security Requirements for Cryptographic Modules](https://csrc.nist.gov/publications/detail/fips/140/3/final)
+- **NIST SP 800-132:** [Recommendation for Password-Based Key Derivation](https://csrc.nist.gov/publications/detail/sp/800-132/final)
+- **NIST SP 800-38D:** [Recommendation for Block Cipher Modes: GCM](https://csrc.nist.gov/publications/detail/sp/800-38d/final)
+- **OpenSSL FIPS:** [OpenSSL FIPS Module](https://www.openssl.org/docs/fips.html)
+
 
 ---
 
