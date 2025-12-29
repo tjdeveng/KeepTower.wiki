@@ -49,7 +49,7 @@ KeepTower employs multiple layers of security to protect your passwords:
 ### Implementation
 
 ```
-Vault File Structure:
+V1 Vault File Structure (Single-User):
 ┌──────────────────────────────────────┐
 │ Salt (32 bytes)                      │  ← Random per vault
 ├──────────────────────────────────────┤
@@ -60,6 +60,29 @@ Vault File Structure:
 │ RS Redundancy (1 byte, optional)     │  ← If FEC enabled
 ├──────────────────────────────────────┤
 │ Encrypted Data + Auth Tag            │  ← Your passwords
+│ (Reed-Solomon encoded if FEC enabled)│
+└──────────────────────────────────────┘
+
+V2 Vault File Structure (Multi-User):
+┌──────────────────────────────────────┐
+│ Magic Number (4 bytes)               │  ← "KT2\0"
+├──────────────────────────────────────┤
+│ Version (2 bytes)                    │  ← Format version
+├──────────────────────────────────────┤
+│ Flags (1 byte)                       │  ← FEC, YubiKey flags
+├──────────────────────────────────────┤
+│ Security Policy (117 bytes)          │  ← Min length, history depth, etc.
+├──────────────────────────────────────┤
+│ User Slots (variable)                │  ← Per-user encrypted DEKs
+│   ├─ Username, salt, wrapped DEK     │
+│   ├─ Role, password history          │
+│   └─ YubiKey enrollment info         │
+├──────────────────────────────────────┤
+│ Data Encryption Key (DEK) encrypted  │  ← Encrypts vault data
+├──────────────────────────────────────┤
+│ IV (12 bytes)                        │  ← Random per save
+├──────────────────────────────────────┤
+│ Encrypted Account Data + Auth Tag    │  ← Your passwords
 │ (Reed-Solomon encoded if FEC enabled)│
 └──────────────────────────────────────┘
 ```

@@ -9,6 +9,7 @@ KeepTower is a native GTK4 password manager designed for Linux users who value s
 ## Key Features
 
 ✨ **Military-Grade Encryption** - AES-256-GCM with PBKDF2 key derivation
+👥 **Multi-User Support** - V2 vaults with role-based access (Admin/Standard)
 🔐 **YubiKey Hardware 2FA** - Optional hardware-based second factor authentication
 📤 **Import/Export** - CSV, KeePass XML, and 1Password 1PIF formats
 🛡️ **Error Correction** - Reed-Solomon FEC (5-50% redundancy) protects against data corruption
@@ -16,6 +17,7 @@ KeepTower is a native GTK4 password manager designed for Linux users who value s
 🎨 **Modern UI** - Clean GTK4/libadwaita interface with dark mode support
 🔒 **Memory Protection** - Sensitive data locked in RAM, never swapped to disk
 🔐 **Strong Password Validation** - Prevents weak passwords and common patterns
+🔍 **Password History** - Prevents password reuse with configurable depth
 📦 **Zero Dependencies on Cloud** - Your data stays on your machine
 
 ## Why KeepTower?
@@ -23,6 +25,7 @@ KeepTower is a native GTK4 password manager designed for Linux users who value s
 | Feature | KeepTower | Others |
 |---------|-----------|--------|
 | **Local-first** | ✅ Always | ⚠️ Often cloud-dependent |
+| **Multi-User Vaults** | ✅ Role-based access | ❌ Single-user only |
 | **Forward Error Correction** | ✅ Built-in | ❌ Not available |
 | **Hardware 2FA** | ✅ YubiKey support | ⚠️ Limited or none |
 | **Multi-format Import/Export** | ✅ CSV, KeePass, 1Password | ⚠️ Varies |
@@ -52,43 +55,28 @@ See **[[Installation]]** for detailed instructions for your distribution.
 - **[[Getting Started]]** - Create your first vault
 - **[[User Guide]]** - Complete feature walkthrough
 - **[[Security]]** - Encryption details and threat model
-- **[[FAQ]]** - Common questions answered
-- **[[Contributing]]** - Help improve KeepTower
+- **[[FAQ]]** - Frequently asked questions
+- **[[Contributing]]** - How to contribute to KeepTower
 
-## Status
+## Version
 
-🚀 **Current Version:** v0.2.5-beta
-📅 **Released:** December 13, 2025
-✅ **Tests:** 12/12 passing
-🎯 **Stability:** Beta (ready for testing, suitable for personal use)
+**Current Version:** v0.3.0-beta
+**Release Date:** December 29, 2025
 
-### Recent Updates (v0.2.5-beta)
+### Recent Updates
 
-- ✅ Multi-format import/export (CSV, KeePass XML, 1Password 1PIF)
-- ✅ Critical security fixes and thread safety improvements
-- ✅ C++23 code quality enhancements
-- ✅ Round-trip tested import/export functionality
+- ✅ Multi-user V2 vault format with role-based access
+- ✅ Password history tracking and enforcement
+- ✅ Preferences dialog refactor with backup/restore
+- ✅ Enhanced security policy configuration
+- ✅ CI/CD improvements and stability fixes
 
-## Community
+## Support
 
-- 🐛 **Report Issues:** [GitHub Issues](https://github.com/tjdeveng/KeepTower/issues)
-- 💬 **Discussions:** [GitHub Discussions](https://github.com/tjdeveng/KeepTower/discussions)
-- 🤝 **Contributing:** See [[Contributing]]
-
-## Philosophy
-
-KeepTower is built on these principles:
-
-1. **Privacy First** - Your data never leaves your machine unless you choose
-2. **Reliability** - Error correction protects against bitrot and hardware failures
-3. **Simplicity** - Clean UI without sacrificing power features
-4. **Transparency** - Open source, auditable code
-5. **Linux Native** - Deep integration with the Linux desktop
+- **Issues:** [GitHub Issues](https://github.com/tjdeveng/KeepTower/issues)
+- **Security:** See [[Security]] for reporting security vulnerabilities
+- **Contributing:** See [[Contributing]] for development guidelines
 
 ## License
 
-KeepTower is free software licensed under **GPL-3.0-or-later**.
-
----
-
-**Ready to get started?** Head to **[[Installation]]** →
+KeepTower is free and open-source software licensed under the GNU General Public License v3.0 or later (GPL-3.0-or-later).
