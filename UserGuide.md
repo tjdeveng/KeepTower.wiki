@@ -814,4 +814,4 @@ KeepTower currently requires the GUI. Command-line interface is planned for futu
 **Next:** Learn about security in **[[Security]]** →
 
 ---
-*Last synced: 2026-01-21 17:08:51 UTC*
+*Last synced: 2026-01-21 17:11:48 UTC*
