@@ -284,3 +284,6 @@ Access preferences via **Edit** → **Preferences** or press `Ctrl+,`.
 - **[[FAQ]]** - Common questions and answers
 
 **Need help?** Open an issue on [GitHub](https://github.com/tjdeveng/KeepTower/issues).
+
+---
+*Last synced: 2026-01-21 17:08:51 UTC*

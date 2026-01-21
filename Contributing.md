@@ -182,6 +182,76 @@ All tests should pass before submitting changes.
 - Keep functions focused and small
 - Comment complex logic
 
+### Object-Oriented Design Principles
+
+KeepTower follows SOLID principles and modern OOP best practices:
+
+**Single Responsibility Principle (SRP):**
+- Each class should have one, and only one, reason to change
+- Avoid "god objects" that try to do everything
+- Example: `VaultManager` handles vault operations, `VaultCrypto` handles encryption
+- If a class name has "And" or "Manager", consider splitting it
+
+**Open/Closed Principle (OCP):**
+- Classes should be open for extension, closed for modification
+- Use interfaces and abstract base classes for extensibility
+- Example: `VaultFormat` interface allows V1/V2 vault implementations
+
+**Liskov Substitution Principle (LSP):**
+- Derived classes must be substitutable for their base classes
+- Don't break parent class contracts in derived classes
+- Ensure derived classes honor preconditions/postconditions
+
+**Interface Segregation Principle (ISP):**
+- Prefer small, focused interfaces over large, monolithic ones
+- Clients shouldn't depend on methods they don't use
+- Example: Separate read/write interfaces rather than one large interface
+
+**Dependency Inversion Principle (DIP):**
+- Depend on abstractions, not concretions
+- High-level modules shouldn't depend on low-level modules
+- Use dependency injection where appropriate
+
+**Additional OOP Best Practices:**
+
+- **Composition over Inheritance:** Prefer composing objects over deep inheritance hierarchies
+- **Encapsulation:** Keep implementation details private, expose minimal public interface
+- **Immutability:** Prefer `const` methods and immutable objects where possible
+- **RAII (Resource Acquisition Is Initialization):** Use constructors/destructors for resource management
+- **No Raw Pointers:** Use smart pointers (`std::unique_ptr`, `std::shared_ptr`) for ownership
+- **Const Correctness:** Mark methods `const` when they don't modify state
+- **Rule of Zero/Five:** Either define all special members or none (let compiler generate them)
+
+**Class Design Guidelines:**
+
+```cpp
+// Good: Single responsibility, clear purpose
+class PasswordValidator {
+    bool validate(const std::string& password) const;
+    std::vector<std::string> get_strength_issues(const std::string& password) const;
+};
+
+// Bad: Multiple responsibilities (god object)
+class VaultManagerAndUIAndCryptoAndEverything {
+    void create_vault();
+    void show_window();
+    void encrypt_data();
+    void send_network_request();
+    // ... hundreds of methods
+};
+
+// Good: Clear ownership with unique_ptr
+class AccountManager {
+    std::unique_ptr<Account> m_active_account;
+};
+
+// Good: Const correctness
+class VaultReader {
+    [[nodiscard]] const Account* get_account(size_t index) const;
+    [[nodiscard]] size_t get_account_count() const;
+};
+```
+
 **C++ Style:**
 - **Indentation:** 4 spaces (no tabs)
 - **Braces:** Opening brace on same line
@@ -227,6 +297,84 @@ src/
 - Place in appropriate directory
 - Update `meson.build`
 - Add header comments with license
+
+### Documentation Organization
+
+**All documentation must be placed in appropriate directories:**
+
+```
+docs/
+├── developer/        # Developer documentation (you are here)
+│   ├── *_IMPLEMENTATION.md    # Implementation details
+│   ├── *_MIGRATION.md         # Migration guides
+│   ├── CI_CD_*.md             # CI/CD documentation
+│   ├── PHASE*_*.md            # Phase documentation
+│   └── REFACTOR_*.md          # Refactoring docs
+├── testing/          # Test documentation
+│   ├── COVERAGE_*.md          # Coverage reports
+│   ├── TEST_*.md              # Test summaries
+│   └── MANUAL_TEST_*.md       # Manual test procedures
+├── audits/           # Code quality audits
+├── features/         # Feature specifications
+├── releases/         # Release notes
+└── user/             # User guides
+```
+
+**❌ DO NOT place documentation in project root** unless it's:
+- README.md, CONTRIBUTING.md, CHANGELOG.md
+- SECURITY.md, INSTALL.md, ROADMAP.md
+- CODE_OF_CONDUCT.md, LICENSE
+
+**When adding documentation:**
+1. Choose correct directory based on content type
+2. Use descriptive naming (e.g., `BACKUP_SYSTEM_IMPLEMENTATION.md`)
+3. Include document type in name (`*_GUIDE.md`, `*_SUMMARY.md`)
+4. Update relevant documentation links
+
+### FIPS-140-3 Compliance
+
+KeepTower supports optional FIPS-140-3 validated cryptography. Contributors must follow these requirements when working with cryptographic code:
+
+**Approved Algorithms:**
+- ✅ **Encryption**: AES-256-GCM
+- ✅ **Key Derivation**: PBKDF2-HMAC-SHA256/SHA512
+- ✅ **Hashing**: SHA-256, SHA-512
+- ✅ **Key Wrapping**: AES Key Wrap (RFC 3394)
+- ✅ **RNG**: OpenSSL FIPS DRBG
+- ❌ **Not Allowed**: MD5, SHA1, RC4, DES, 3DES
+
+**OpenSSL Requirements:**
+- Use OpenSSL 3.5.0+ APIs exclusively
+- Use high-level `EVP_*` APIs (not deprecated low-level functions)
+- Check FIPS mode: `FIPS_mode()` before FIPS-only operations
+- Always use `OPENSSL_cleanse()` for key zeroization
+
+**Key Requirements:**
+- Minimum key sizes: AES-256 (256 bits), HMAC (256 bits)
+- No hardcoded keys or weak derivation
+- Secure random generation using FIPS-approved RNG
+- Proper key cleanup with `OPENSSL_cleanse()`
+
+**Example:**
+```cpp
+// ✅ GOOD: FIPS-approved EVP API
+EVP_CIPHER_CTX* ctx = EVP_CIPHER_CTX_new();
+EVP_EncryptInit_ex(ctx, EVP_aes_256_gcm(), nullptr, key, iv);
+
+// ❌ BAD: Deprecated low-level API
+AES_KEY aes_key;
+AES_set_encrypt_key(key, 256, &aes_key);
+```
+
+**Testing:**
+- Test both FIPS-enabled and disabled modes
+- Run `meson test -C build test_security_features`
+- Verify FIPS KATs pass
+
+**Resources:**
+- See [INSTALL.md](../../INSTALL.md#fips-140-3-support) for setup
+- [NIST FIPS 140-3](https://csrc.nist.gov/publications/detail/fips/140/3/final)
+- [OpenSSL FIPS Module](https://www.openssl.org/docs/fips.html)
 
 ### Commit Messages
 
@@ -504,3 +652,6 @@ By contributing, you agree that your contributions will be licensed under GPL-3.
 **Thank you for contributing to KeepTower!** 🎉
 
 Your efforts help make password management more secure and accessible for Linux users everywhere.
+
+---
+*Last synced: 2026-01-21 17:08:51 UTC*
