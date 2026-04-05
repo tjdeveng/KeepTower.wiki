@@ -21,15 +21,15 @@ KeepTower fills a specific niche:
 
 ### Is KeepTower ready for production use?
 
-**Current Status:** v0.2.5-beta
+**Current Status:** vv0.3.4
 
-- ✅ **Encryption:** Production-ready (AES-256-GCM, PBKDF2)
-- ✅ **Core features:** Stable and tested (12/12 tests passing)
-- ✅ **YubiKey 2FA:** Hardware security implemented
-- ✅ **Import/Export:** Multi-format support (CSV, KeePass, 1Password)
-- ⚠️ **UI/Features:** Beta stage, polish ongoing
+- ✅ **Encryption:** Production-ready (AES-256-GCM, PBKDF2, optional FIPS-ready OpenSSL 3.5+)
+- ✅ **Core features:** Stable and covered by a broad automated Meson test suite
+- ✅ **YubiKey 2FA:** Hardware-backed FIDO2 flows supported
+- ✅ **Import/Export:** CSV, KeePass XML, and 1Password 1PIF support
+- ✅ **Architecture:** Recent audit and documentation hardening completed
 
-**Recommendation:** Suitable for personal use and testing. All critical security features are implemented and the code is open source for community review.
+**Recommendation:** Suitable for real-world Linux use. As with any security tool, keep backups, use a strong password, and validate the workflow that matters in your environment.
 
 ### Is it free?
 
@@ -158,15 +158,6 @@ See **[[User Guide]]** for detailed instructions.
 **⚠️ Warning:** Exported files contain **unencrypted plaintext** passwords. Delete after use!
 
 See **[[User Guide]]** for detailed instructions.
-
-### Does KeepTower work with browser extensions?
-
-**Not yet.** Browser extension is planned for v0.3.x.
-
-**Current workaround:**
-- Copy password with Ctrl+C
-- Paste into browser (Ctrl+V)
-- Auto-clear (30 seconds) prevents long-term clipboard exposure
 
 ### Can I use KeepTower on my phone?
 
@@ -531,4 +522,4 @@ Check roadmap first to see if it's already planned.
 **Didn't find your answer?** Open a discussion on GitHub and we'll add it to this FAQ!
 
 ---
-*Last synced: 2026-01-21 17:11:48 UTC*
+*Last synced: 2026-04-05 20:11:01 UTC*
