@@ -84,4 +84,4 @@ See **[[Installation]]** for detailed instructions for your distribution.
 KeepTower is free and open-source software licensed under the GNU General Public License v3.0 or later (GPL-3.0-or-later).
 
 ---
-*Last synced: 2026-04-05 20:11:01 UTC*
+*Last synced: 2026-04-05 20:11:48 UTC*
