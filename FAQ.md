@@ -21,7 +21,7 @@ KeepTower fills a specific niche:
 
 ### Is KeepTower ready for production use?
 
-**Current Status:** vv0.3.4
+**Current Status:** vv0.3.5
 
 - ✅ **Encryption:** Production-ready (AES-256-GCM, PBKDF2, optional FIPS-ready OpenSSL 3.5+)
 - ✅ **Core features:** Stable and covered by a broad automated Meson test suite
@@ -522,4 +522,4 @@ Check roadmap first to see if it's already planned.
 **Didn't find your answer?** Open a discussion on GitHub and we'll add it to this FAQ!
 
 ---
-*Last synced: 2026-04-05 20:11:48 UTC*
+*Last synced: 2026-04-05 21:14:15 UTC*

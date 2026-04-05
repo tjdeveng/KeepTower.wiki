@@ -239,4 +239,4 @@ Before creating a high-security vault:
 **Remember:** Security settings are stored in each vault file and persist across systems. Take time to configure them properly at creation!
 
 ---
-*Last synced: 2026-04-05 20:11:48 UTC*
+*Last synced: 2026-04-05 21:14:15 UTC*

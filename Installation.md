@@ -259,4 +259,4 @@ If your version is older, install a newer compiler or use Clang.
 After installation, proceed to **[[Getting Started]]** to create your first vault.
 
 ---
-*Last synced: 2026-04-05 20:11:48 UTC*
+*Last synced: 2026-04-05 21:14:15 UTC*

@@ -62,16 +62,16 @@ See **[[Installation]]** for detailed instructions for your distribution.
 
 ## Version
 
-**Current Version:** v0.3.4
-**Release Date:** April 2, 2026
+**Current Version:** v0.3.5
+**Release Date:** April 5, 2026
 
-### Recent Updates (v0.3.4)
+### Recent Updates (v0.3.5)
 
-- ✅ Backup settings architecture refactor with vault-scoped preference semantics restored
-- ✅ Centralized backup settings validation via aggregate `BackupPreferences` helpers
-- ✅ Expanded regression coverage for backup preference load/save behavior
-- ✅ Doxygen output generation fixed for build-root path handling
-- ✅ API documentation regenerated cleanly for the current release
+- ✅ Fixed the close-vault unsaved-changes regression after a successful save
+- ✅ Hardened account detail modified-state tracking with focused regression coverage
+- ✅ Closed out recent MainWindow and test-boundary audit hardening work for this milestone
+- ✅ Aligned release-facing docs and canonical wiki sync output
+- ✅ Hardened GitHub Actions documentation generation with pinned, validated Doxygen tooling
 
 ## Support
 
@@ -84,4 +84,4 @@ See **[[Installation]]** for detailed instructions for your distribution.
 KeepTower is free and open-source software licensed under the GNU General Public License v3.0 or later (GPL-3.0-or-later).
 
 ---
-*Last synced: 2026-04-05 20:11:48 UTC*
+*Last synced: 2026-04-05 21:14:15 UTC*
